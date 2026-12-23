@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "paper-pulse-apify"
 version = "0.1.0"
 description = "Apify Store Actor for paper-pulse — real-time PubMed, PMC, bioRxiv & medRxiv literature scraper with automated clinical metrics extraction (N, HR, OR, p-values, 95% CI, biomarkers)."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [
   { name = "Luca Celebrano", email = "luca.celebrano1@gmail.com" }
