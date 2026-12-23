@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Paper Pulse Biomedical Literature Output",
+  "description": "Structured PubMed, PMC, bioRxiv & medRxiv articles enriched with extracted clinical/statistical metrics and BibTeX.",
+  "properties": {
+    "papers": {
+      "type": "string",
+      "title": "Biomedical Papers Dataset",
+      "description": "Dataset containing one enriched record per article or preprint.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

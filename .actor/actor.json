@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "paper-pulse-pubmed-scraper",
+  "title": "Paper Pulse — PubMed, bioRxiv & medRxiv Clinical Literature Scraper",
+  "description": "Search PubMed, PMC, bioRxiv, medRxiv & Research Square via Europe PMC and automatically extract sample sizes (N), Hazard/Odds Ratios, p-values, 95% CIs, biomarkers & BibTeX.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "categories": ["AI", "AUTOMATION", "LEAD_GENERATION"]
+}

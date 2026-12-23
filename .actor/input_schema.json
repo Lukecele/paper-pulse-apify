@@ -1,0 +1,56 @@
+{
+  "title": "Paper Pulse — Biomedical Literature Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search query (Europe PMC / PubMed syntax)",
+      "type": "string",
+      "description": "Free-text or boolean query (e.g. 'osimertinib resistance', '(ctDNA OR liquid biopsy) AND MRD'). Leave empty if using a preset.",
+      "editor": "textfield",
+      "prefill": "osimertinib resistance"
+    },
+    "preset": {
+      "title": "Or choose a curated oncology/neuro preset",
+      "type": "string",
+      "enum": ["none", "egfr-resistance", "ctdna-mrd", "spatial-immunology", "tau-glymphatics"],
+      "default": "none",
+      "description": "Optional pre-built query preset (used when query is empty)."
+    },
+    "days": {
+      "title": "Recency filter (last N days)",
+      "type": "integer",
+      "description": "Limit results to papers published in the last N days (0 = no date filter).",
+      "default": 30,
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "source": {
+      "title": "Literature source filter",
+      "type": "string",
+      "enum": ["all", "preprints", "peer-reviewed"],
+      "default": "all",
+      "description": "Search all sources, preprints only (bioRxiv/medRxiv/Research Square), or peer-reviewed (PubMed/PMC)."
+    },
+    "limit": {
+      "title": "Maximum papers to return",
+      "type": "integer",
+      "description": "Number of papers to fetch (1–100).",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "includeAbstract": {
+      "title": "Include abstract text",
+      "type": "boolean",
+      "default": true,
+      "description": "Include the cleaned abstract text in each dataset row."
+    },
+    "includeBibtex": {
+      "title": "Include BibTeX citation",
+      "type": "boolean",
+      "default": true,
+      "description": "Generate a ready-to-use BibTeX entry for every paper."
+    }
+  }
+}

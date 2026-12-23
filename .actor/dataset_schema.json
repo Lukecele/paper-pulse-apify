@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "title": { "type": "string", "description": "Article or preprint title." },
+      "authors": { "type": "string", "description": "Author list." },
+      "journal": { "type": "string", "description": "Journal or preprint server." },
+      "year": { "type": "string", "description": "Publication year." },
+      "doi": { "type": ["string", "null"], "description": "Digital Object Identifier." },
+      "pmid": { "type": ["string", "null"], "description": "PubMed ID if indexed." },
+      "url": { "type": ["string", "null"], "description": "Canonical DOI/PubMed/Europe PMC URL." },
+      "is_preprint": { "type": "boolean", "description": "True if preprint (bioRxiv/medRxiv/Research Square)." },
+      "source": { "type": "string", "description": "Source repository." },
+      "metrics": { "type": "object", "description": "Extracted N, HR, OR, p-values, 95% CIs, and genes/targets." },
+      "has_metrics": { "type": "boolean", "description": "True when at least one statistical/clinical entity was extracted." },
+      "abstract": { "type": ["string", "null"], "description": "Cleaned abstract text." },
+      "bibtex": { "type": ["string", "null"], "description": "Generated BibTeX entry." }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Biomedical Literature Overview",
+      "description": "Latest PubMed, bioRxiv & medRxiv papers with extracted clinical metrics.",
+      "transformation": {
+        "fields": ["title", "journal", "year", "is_preprint", "doi", "pmid", "has_metrics", "metrics"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Title", "format": "text" },
+          "journal": { "label": "Journal / Server", "format": "text" },
+          "year": { "label": "Year", "format": "text" },
+          "is_preprint": { "label": "Preprint", "format": "boolean" },
+          "doi": { "label": "DOI", "format": "text" },
+          "pmid": { "label": "PMID", "format": "text" },
+          "has_metrics": { "label": "Has Metrics", "format": "boolean" },
+          "metrics": { "label": "Clinical Metrics", "format": "object" }
+        }
+      }
+    }
+  }
+}
