@@ -15,7 +15,7 @@
       "type": "string",
       "enum": ["none", "egfr-resistance", "ctdna-mrd", "spatial-immunology", "tau-glymphatics"],
       "default": "none",
-      "description": "Optional pre-built query preset (used when query is empty)."
+      "description": "Optional pre-built query preset. When set to a preset other than 'none', it takes priority over the text in 'query'."
     },
     "days": {
       "title": "Recency filter (last N days)",

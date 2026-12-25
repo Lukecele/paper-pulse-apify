@@ -49,3 +49,25 @@ def test_run_search_uses_preset_when_query_empty() -> None:
 def test_run_search_requires_query_or_preset() -> None:
     with pytest.raises(ValueError):
         run_search({"query": "", "preset": "none"})
+
+
+def test_preset_takes_priority_over_default_prefill_query() -> None:
+    with patch("paper_pulse_apify.core.search_literature", return_value=[]) as mock_fn:
+        run_search({"query": "osimertinib resistance", "preset": "tau-glymphatics"})
+    assert "glymphatic" in mock_fn.call_args.kwargs["query"].lower()
+
+
+def test_bibtex_escapes_percent_and_ampersand() -> None:
+    fake_paper = Paper(
+        title="95% Response in EGFR & MET NSCLC",
+        authors="Smith J",
+        journal="Cancer & Therapy",
+        year="2026",
+        doi="10.1000/test",
+        url="https://doi.org/10.1000/test",
+    )
+    with patch("paper_pulse_apify.core.search_literature", return_value=[fake_paper]):
+        rows = run_search({"query": "egfr", "limit": 1})
+    bib = rows[0]["bibtex"]
+    assert r"95\% Response in EGFR \& MET NSCLC" in bib
+    assert r"Cancer \& Therapy" in bib

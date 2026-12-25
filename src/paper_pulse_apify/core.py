@@ -10,6 +10,14 @@ from paper_pulse.models import Paper
 from paper_pulse.presets import RESEARCH_PRESETS
 
 
+def _escape_bibtex(value: str) -> str:
+    """Escape LaTeX/BibTeX special characters in metadata text fields."""
+    text = str(value or "")
+    text = re.sub(r"(?<!\\)&", r"\\&", text)
+    text = re.sub(r"(?<!\\)%", r"\\%", text)
+    return text
+
+
 def _to_bibtex(paper: Paper) -> str:
     first_author = (paper.authors.split(",")[0].strip() if paper.authors else "unknown")
     surname = first_author.split()[0] if first_author.split() else "ref"
@@ -19,14 +27,14 @@ def _to_bibtex(paper: Paper) -> str:
     cite_key = f"{slug}{year}{first_word}"
     entry_type = "misc" if paper.is_preprint else "article"
     fields = [
-        f"  author = {{{paper.authors}}}",
-        f"  title = {{{paper.title}}}",
+        f"  author = {{{_escape_bibtex(paper.authors)}}}",
+        f"  title = {{{_escape_bibtex(paper.title)}}}",
         f"  year = {{{year}}}",
     ]
     if paper.is_preprint:
-        fields.append(f"  howpublished = {{{paper.journal}}}")
+        fields.append(f"  howpublished = {{{_escape_bibtex(paper.journal)}}}")
     else:
-        fields.append(f"  journal = {{{paper.journal}}}")
+        fields.append(f"  journal = {{{_escape_bibtex(paper.journal)}}}")
     if paper.doi:
         fields.append(f"  doi = {{{paper.doi}}}")
     if paper.url:
@@ -37,11 +45,13 @@ def _to_bibtex(paper: Paper) -> str:
 def run_search(actor_input: dict[str, Any]) -> list[dict[str, Any]]:
     raw_query = str(actor_input.get("query") or "").strip()
     preset = str(actor_input.get("preset") or "none").strip()
-    if not raw_query:
+    if preset and preset != "none":
         if preset in RESEARCH_PRESETS:
             raw_query = RESEARCH_PRESETS[preset]["query"]
         else:
-            raise ValueError("Provide either a 'query' or a valid 'preset'.")
+            raise ValueError(f"Unknown preset '{preset}'. Choose 'none' or a supported preset.")
+    elif not raw_query:
+        raise ValueError("Provide either a 'query' or a valid 'preset'.")
 
     days_raw = actor_input.get("days")
     days: int | None = int(days_raw) if days_raw not in (None, "", 0, "0") else None

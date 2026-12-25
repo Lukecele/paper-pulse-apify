@@ -13,7 +13,11 @@ async def main() -> None:
 
     async with Actor:
         actor_input: dict[str, Any] = await Actor.get_input() or {}
-        rows = await asyncio.to_thread(run_search, actor_input)
+        try:
+            rows = await asyncio.to_thread(run_search, actor_input)
+        except ValueError as exc:
+            await Actor.fail(status_message=str(exc))
+            return
         for row in rows:
             await Actor.push_data(row)
         Actor.log.info(f"Paper Pulse finished: pushed {len(rows)} biomedical paper record(s).")
