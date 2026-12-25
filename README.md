@@ -17,17 +17,33 @@ Standard literature scrapers return raw titles and walls of abstract text. Paper
 
 ---
 
-## 📥 Input Options
+## 📥 Input Example (JSON)
+
+```json
+{
+  "query": "osimertinib resistance",
+  "preset": "none",
+  "days": 30,
+  "source": "all",
+  "limit": 20,
+  "includeAbstract": true,
+  "includeBibtex": true
+}
+```
+
+### Input Options
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| **`query`** | `string` | Free-text or boolean Europe PMC / PubMed query (e.g. `osimertinib resistance`, `("liquid biopsy" OR ctDNA) AND MRD`). Leave empty to use a `preset`. |
-| **`preset`** | `enum` | Curated research queries: `none`, `egfr-resistance`, `ctdna-mrd`, `spatial-immunology`, `tau-glymphatics`. |
+| **`query`** | `string` | Free-text or boolean Europe PMC / PubMed query (e.g. `osimertinib resistance`, `("liquid biopsy" OR ctDNA) AND MRD`). Used when `preset` is `none`. |
+| **`preset`** | `enum` | Curated research queries (`none`, `egfr-resistance`, `ctdna-mrd`, `spatial-immunology`, `tau-glymphatics`). When set to a preset other than `none`, it takes priority over `query`. |
 | **`days`** | `integer` | Recency filter in days (e.g. `7`, `30`, `90`; `0` = all dates). |
 | **`source`** | `enum` | `all`, `preprints` (bioRxiv / medRxiv / Research Square), or `peer-reviewed` (PubMed / PMC). |
 | **`limit`** | `integer` | Maximum number of articles/preprints to return (`1–100`). |
 | **`includeAbstract`** | `boolean` | Include cleaned abstract text in each dataset row (default `true`). |
 | **`includeBibtex`** | `boolean` | Include ready-to-use BibTeX citation per paper (default `true`). |
+
+> 💡 **Transparent Pay-per-Event Pricing:** You only pay per paper record returned in the dataset (platform compute included at 256 MB RAM). No API keys or proxy costs required.
 
 ---
 

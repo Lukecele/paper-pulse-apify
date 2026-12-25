@@ -8,7 +8,8 @@
       "type": "string",
       "description": "Free-text or boolean query (e.g. 'osimertinib resistance', '(ctDNA OR liquid biopsy) AND MRD'). Leave empty if using a preset.",
       "editor": "textfield",
-      "prefill": "osimertinib resistance"
+      "prefill": "osimertinib resistance",
+      "default": "osimertinib resistance"
     },
     "preset": {
       "title": "Or choose a curated oncology/neuro preset",
