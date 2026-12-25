@@ -100,8 +100,12 @@ Yes — pair Paper Pulse with **[CiteGuard on Apify](https://apify.com/accessgua
 
 ---
 
-## 🔗 Links & Attribution
+## 🔗 Related Actors & Attribution
 
 - **Live Examples on Apify:** [EGFR Resistance — PubMed & Preprints](https://apify.com/accessguard-eaa/paper-pulse-apify/examples/egfr-resistance-pubmed-metrics) · [ctDNA & MRD — bioRxiv & medRxiv Preprints](https://apify.com/accessguard-eaa/paper-pulse-apify/examples/ctdna-mrd-preprints-biorxiv-medrxiv)
 - **Upstream Open-Source CLI:** [github.com/Lukecele/paper-pulse](https://github.com/Lukecele/paper-pulse)
-- **Author:** Luca Celebrano (`luca.celebrano1@gmail.com`) · MIT License
+- **Related Apify Actors by the Same Author:**
+  - **[CiteGuard — Scientific Citation, DOI & Retraction Verifier](https://apify.com/accessguard-eaa/citeguard-apify)** — Pair with Paper Pulse to verify DOIs/PMIDs and screen manuscripts for retracted citations & Chimera mismatches.
+  - **[GEO & AEO Audit — AI Search Readiness & `llms.txt` Checker](https://apify.com/accessguard-eaa/geo-aeo-llms-audit)** — Audit websites for 12 AI crawlers, `/llms.txt`, JSON-LD Schema.org, and SSR extractability.
+  - **[AccessGuard — EAA & WCAG 2.1 Website & PDF Accessibility](https://apify.com/accessguard-eaa/accessguard-eaa)** — Audit websites and PDFs for EU EAA & WCAG 2.1 AA compliance (EN/IT).
+- **Author:** [Luca Celebrano](https://lucacelebrano.me/) (`luca.celebrano1@gmail.com`) · MIT License
