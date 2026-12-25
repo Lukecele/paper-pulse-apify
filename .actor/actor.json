@@ -5,6 +5,8 @@
   "description": "Search PubMed, PMC, bioRxiv, medRxiv & Research Square via Europe PMC and automatically extract sample sizes (N), Hazard/Odds Ratios, p-values, 95% CIs, biomarkers & BibTeX.",
   "version": "0.1",
   "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
   "dockerfile": "../Dockerfile",
   "input": "./input_schema.json",
   "output": "./output_schema.json",
